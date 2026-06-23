@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日式料理課程 - Washoku Studio</title>
+    <style>
+        /* CSS:RESET-START */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #3d3d3d;
+            background-color: #faf8f3;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        /* CSS:RESET-END */
+
+        /* CSS:HERO-START */
+        .hero {
+            background: linear-gradient(135deg, #faf8f3 0%, #f5f1e8 100%);
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 90, 43, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(200, 160, 120, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #5c3d2e;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #8b5a2b;
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 15px 45px;
+            background-color: #c89f7b;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(200, 159, 123, 0.3);
+        }
+
+        .hero-cta:hover {
+            background-color: #b8885a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200, 159, 123, 0.4);
+        }
+        /* CSS:HERO-END */
+
+        /* CSS:ABOUT-START */
+        .about {
+            padding: 80px 20px;
+            background-color: #fff;
+            border-top: 1px solid #e8dfd3;
+            border-bottom: 1px solid #e8dfd3;
+        }
+
+        .about-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: #5c3d2e;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .about-background {
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #6b5447;
+        }
+
+        .about-philosophy {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #6b5447;
+            padding: 20px;
+            background-color: #faf8f3;
+            border-left: 4px solid #c89f7b;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        /* CSS:ABOUT-END */
+
+        /* CSS:SKILLS-START */
+        .skills {
+            padding: 80px 20px;
+            background-color: #faf8f3;
+        }
+
+        .skills-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #5c3d2e;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background-color: #fff;
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e8dfd3;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-size: 1.3rem;
+            color: #5c3d2e;
+            font-weight: 600;
+        }
+        /* CSS:SKILLS-END */
+
+        /* CSS:PROJECTS-START */
+        .projects {
+            padding: 80px 20px;
+            background-color: #fff;
+            border-top: 1px solid #e8dfd3;
+            border-bottom: 1px solid #e8dfd3;
+        }
+
+        .projects-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid #c89f7b;
+            background-color: transparent;
+            color: #c89f7b;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #c89f7b;
+            color: #fff;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: #faf8f3;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e8dfd3;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: #e8dfd3;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            color: #5c3d2e;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            font-size: 0.95rem;
+            color: #6b5447;
+            line-height: 1.6;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+        /* CSS:PROJECTS-END */
+
+        /* CSS:CONTACT-START */
+        .contact {
+            padding: 80px 20px;
+            background-color: #faf8f3;
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: #5c3d2e;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: #5c3d2e;
+            margin-bottom: 5px;
+        }
+
+        .contact-value {
+            color: #8b5a2b;
+            word-break: break-all;
+        }
+
+        .contact-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8dfd3;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #5c3d2e;
+            font-size: 0.95rem;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d4ccc0;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: #faf8f3;
+            color: #3d3d3d;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #c89f7b;
+            box-shadow: 0 0 0 3px rgba(200, 159, 123, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-checkbox-group {
+            margin-bottom: 15px;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .form-checkbox input {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #c89f7b;
+        }
+
+        .form-checkbox label {
+            cursor: pointer;
+            color: #6b5447;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #c89f7b;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-submit:hover {
+            background-color: #b8885a;
+        }
+
+        .form-validation {
+            color: #d9534f;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-validation.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        /* CSS:CONTACT-END */
+
+        /* CSS:FOOTER-START */
+        .footer {
+            background-color: #5c3d2e;
+            color: #f5f1e8;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #c89f7b;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-to-top:hover {
+            background-color: #b8885a;
+            transform: translateY(-3px);
+        }
+
+        .scroll-to-top.show {
+            display: flex;
+        }
+        /* CSS:FOOTER-END */
+    </style>
+</head>
+<body>
+    <!-- SECTION:HERO-START -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">用一套餐點，開啟你的和食料理之旅</h1>
+            <p class="hero-subtitle">三堂手作課，從味噌湯到壽司卷，打造家常日式定食</p>
+            <button class="hero-cta">立即預約座位</button>
+        </div>
+    </section>
+    <!-- SECTION:HERO-END -->
+
+    <!-- SECTION:ABOUT-START -->
+    <section class="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=600&h=400&fit=crop" alt="日式料理講師">
+            </div>
+            <div class="about-content">
+                <h2>About 講師</h2>
+                <p class="about-background">
+                    從東京小巷的居酒屋學徒轉為台灣家常和食教室主廚，我在日本學習的不只是料理技巧，更是對食材的尊重與季節的感悟。
+                </p>
+                <p class="about-philosophy">
+                    「讓你在家也能以簡單材料完成精緻定食」是我的教學核心，相信每個人都能透過正確的方法與溫度，做出令家人驕傲的日式家常菜。
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- SECTION:ABOUT-END -->
+
+    <!-- SECTION:SKILLS-START -->
+    <section class="skills">
+        <div class="skills-container">
+            <h2 class="section-title">本課程教導的技能</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🍲</div>
+                    <div class="skill-name">味噌湯</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🍗</div>
+                    <div class="skill-name">照燒雞定食</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🍣</div>
+                    <div class="skill-name">手握壽司</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🥢</div>
+                    <div class="skill-name">日式小菜拼盤</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SECTION:SKILLS-END -->
+
+    <!-- SECTION:PROJECTS-START -->
+    <section class="projects">
+        <div class="projects-container">
+            <h2 class="section-title">代表性作品</h2>
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="sashimi">生食</button>
+                <button class="filter-btn" data-filter="rice">丼飯</button>
+                <button class="filter-btn" data-filter="cooked">熟食</button>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card" data-category="cooked">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop" alt="季節和風定食">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">季節和風定食</div>
+                        <p class="project-description">鹽烤鮭魚、昆布飯與時令小菜的完美組合</p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="sashimi">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop" alt="櫻花壽司卷">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">櫻花壽司卷</div>
+                        <p class="project-description">粉嫩花瓣造型壽司與醋飯技巧的展現</p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="rice">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1585518419759-297b28c0fadb?w=400&h=300&fit=crop" alt="日式早餐盤">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">日式早餐盤</div>
+                        <p class="project-description">玉子燒、烤鯖魚與味噌湯的經典組合</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SECTION:PROJECTS-END -->
+
+    <!-- SECTION:CONTACT-START -->
+    <section class="contact" id="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>聯絡資訊</h3>
+                <div class="contact-item">
+                    <div class="contact-label">LINE</div>
+                    <div class="contact-value">@washoku</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">class@washoku.tw</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">粉專</div>
+                    <div class="contact-value">Washoku Studio</div>
+                </div>
+            </div>
+            <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <label class="form-label" for="name">姓名 *</label>
+                    <input class="form-input" type="text" id="name" name="name" required>
+                    <div class="form-validation">請輸入姓名</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">手機 *</label>
+                    <input class="form-input" type="tel" id="phone" name="phone" required>
+                    <div class="form-validation">請輸入有效的手機號碼</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">報名課程 *</label>
+                    <div class="form-checkbox-group">
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="course1" name="courses" value="味噌湯">
+                            <label for="course1">味噌湯</label>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="course2" name="courses" value="照燒雞定食">
+                            <label for="course2">照燒雞定食</label>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="course3" name="courses" value="手握壽司">
+                            <label for="course3">手握壽司</label>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="course4" name="courses" value="日式小菜拼盤">
+                            <label for="course4">日式小菜拼盤</label>
+                        </div>
+                    </div>
+                    <div class="form-validation">請至少選擇一門課程</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="dietary">飲食限制</label>
+                    <input class="form-input" type="text" id="dietary" name="dietary" placeholder="例如：素食、過敏食材等">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="message">訊息 *</label>
+                    <textarea class="form-textarea" id="message" name="message" required placeholder="請告訴我們你的期望或問題"></textarea>
+                    <div class="form-validation">請輸入訊息</div>
+                </div>
+
+                <button class="form-submit" type="submit">提交報名</button>
+            </form>
+        </div>
+    </section>
+    <!-- SECTION:CONTACT-END -->
+
+    <!-- SECTION:FOOTER-START -->
+    <footer class="footer">
+        <p>&copy; 2024 Washoku Studio. 所有版權所有。</p>
+    </footer>
+    <!-- SECTION:FOOTER-END -->
+
+    <button class="scroll-to-top" id="scroll-to-top-btn">↑</button>
+
+    <script>
+        /* JS:SMOOTH-SCROLL-START */
+        // CTA 按鈕平滑捲動到報名表單
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctaButton = document.querySelector('.hero-cta');
+            const contactSection = document.getElementById('contact-section');
+
+            ctaButton.addEventListener('click', function(event) {
+                event.preventDefault();
+                contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        /* JS:SMOOTH-SCROLL-END */
+
+        /* JS:PROJECT-FILTER-START */
+        // 作品篩選功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const selectedFilter = this.getAttribute('data-filter');
+
+                    // 更新按鈕狀態
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // 篩選卡片
+                    projectCards.forEach(card => {
+                        if (selectedFilter === 'all') {
+                            card.classList.remove('hidden');
+                        } else {
+                            const cardCategory = card.getAttribute('data-category');
+                            if (cardCategory === selectedFilter) {
+                                card.classList.remove('hidden');
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        }
+                    });
+                });
+            });
+        });
+        /* JS:PROJECT-FILTER-END */
+
+        /* JS:FORM-VALIDATION-START */
+        // 表單驗證功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            const messageInput = document.getElementById('message');
+            const courseCheckboxes = document.querySelectorAll('input[name="courses"]');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                let isValid = true;
+
+                // 檢查姓名
+                if (nameInput.value.trim() === '') {
+                    showValidationError(nameInput);
+                    isValid = false;
+                } else {
+                    clearValidationError(nameInput);
+                }
+
+                // 檢查手機
+                const phoneRegex = /^09\d{8}$|^\+886[0-9]{9}$/;
+                if (phoneInput.value.trim() === '' || !phoneRegex.test(phoneInput.value)) {
+                    showValidationError(phoneInput);
+                    isValid = false;
+                } else {
+                    clearValidationError(phoneInput);
+                }
+
+                // 檢查課程選擇
+                const anyChecked = Array.from(courseCheckboxes).some(cb => cb.checked);
+                if (!anyChecked) {
+                    const courseValidation = document.querySelectorAll('.form-validation')[2];
+                    courseValidation.classList.add('show');
+                    isValid = false;
+                } else {
+                    const courseValidation = document.querySelectorAll('.form-validation')[2];
+                    courseValidation.classList.remove('show');
+                }
+
+                // 檢查訊息
+                if (messageInput.value.trim() === '') {
+                    showValidationError(messageInput);
+                    isValid = false;
+                } else {
+                    clearValidationError(messageInput);
+                }
+
+                if (isValid) {
+                    alert('感謝報名！我們將盡快與您聯繫。');
+                    form.reset();
+                    clearAllValidation();
+                }
+            });
+
+            function showValidationError(input) {
+                const validationMsg = input.nextElementSibling;
+                if (validationMsg && validationMsg.classList.contains('form-validation')) {
+                    validationMsg.classList.add('show');
+                }
+            }
+
+            function clearValidationError(input) {
+                const validationMsg = input.nextElementSibling;
+                if (validationMsg && validationMsg.classList.contains('form-validation')) {
+                    validationMsg.classList.remove('show');
+                }
+            }
+
+            function clearAllValidation() {
+                document.querySelectorAll('.form-validation').forEach(msg => {
+                    msg.classList.remove('show');
+                });
+            }
+
+            // 即時清除驗證提示
+            nameInput.addEventListener('input', function() {
+                clearValidationError(this);
+            });
+            phoneInput.addEventListener('input', function() {
+                clearValidationError(this);
+            });
+            messageInput.addEventListener('input', function() {
+                clearValidationError(this);
+            });
+            courseCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const anyChecked = Array.from(courseCheckboxes).some(cb => cb.checked);
+                    if (anyChecked) {
+                        document.querySelectorAll('.form-validation')[2].classList.remove('show');
+                    }
+                });
+            });
+        });
+        /* JS:FORM-VALIDATION-END */
+
+        /* JS:SCROLL-TO-TOP-START */
+        // 回到頂部按鈕
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollToTopBtn = document.getElementById('scroll-to-top-btn');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+
+            scrollToTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        /* JS:SCROLL-TO-TOP-END */
+    </script>
+</body>
+</html>
